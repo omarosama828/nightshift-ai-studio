@@ -1,0 +1,90 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NightShift AI Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #090b14;
+      color: #f4f4f8;
+      font-family: Arial, sans-serif;
+    }
+    .container { max-width: 800px; margin: auto; }
+    h1 { color: #a78bfa; }
+    .panel {
+      background: #171a29;
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: 20px;
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid #34394e;
+      background: #101321;
+      color: white;
+    }
+    button {
+      background: #7856d8;
+      border: 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>NightShift AI Studio</h1>
+    <p>Your horror Shorts production workspace.</p>
+
+    <section class="panel">
+      <h2>Create a new story</h2>
+      <input id="title" placeholder="Story title">
+      <textarea id="idea" rows="5"
+        placeholder="Describe your Roblox horror story..."></textarea>
+      <button onclick="saveStory()">Save story</button>
+      <p id="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Your stories</h2>
+      <div id="stories">No stories yet.</div>
+    </section>
+  </main>
+
+  <script>
+    function saveStory() {
+      const title = document.getElementById("title").value.trim();
+      const idea = document.getElementById("idea").value.trim();
+
+      if (!title || !idea) {
+        document.getElementById("status").textContent =
+          "Please enter a title and story idea.";
+        return;
+      }
+
+      const item = document.createElement("div");
+      const heading = document.createElement("h3");
+      const description = document.createElement("p");
+      heading.textContent = title;
+      description.textContent = idea;
+      item.append(heading, description);
+
+      const stories = document.getElementById("stories");
+      if (stories.textContent === "No stories yet.") stories.textContent = "";
+      stories.appendChild(item);
+
+      document.getElementById("status").textContent = "Story added!";
+      document.getElementById("title").value = "";
+      document.getElementById("idea").value = "";
+    }
+  </script>
+</body>
+</html>
